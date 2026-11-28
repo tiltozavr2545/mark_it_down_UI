@@ -22,6 +22,22 @@ monotonically. Bumped in every PR, see "Working conventions" in
 
 ---
 
+## 0.11.2 — Updates and speech models
+
+- **Check for updates from the toolbar.** Download the installer on
+  Windows or the disk image on macOS. On Android, open the APK download
+  in your browser and install it manually.
+- **Try Whisper Medium for speech recognition.** Download the optional
+  539 MB model from **Speech models**. It may improve transcription
+  and uses more memory and CPU. Switch back to the built-in model
+  whenever you want.
+- **Create a desktop shortcut on Windows.** Select the option in the
+  Windows installer. The app has a new icon on all three platforms.
+- **Updated conversion engines.** Desktop text recognition includes
+  stability and security fixes. Speech recognition uses a newer engine
+  on all platforms. PDF conversion uses a newer engine on Windows and
+  Android.
+
 ## 0.11.1 — Windows installer
 
 - **Install on Windows from one file.** Download and run the `.exe` to

@@ -17,6 +17,8 @@ void main() {
 
     expect(find.text('Перетащите файлы сюда'), findsOneWidget);
     expect(find.text('Выбрать файлы'), findsOneWidget);
+    expect(find.text('Обновления'), findsOneWidget);
+    expect(find.byTooltip('Модели распознавания речи'), findsOneWidget);
   });
 
   testWidgets('spinner and file are shown during conversion', (tester) async {

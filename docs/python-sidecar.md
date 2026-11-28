@@ -52,7 +52,7 @@ The interpreter comes from
 (the same builds `uv` uses): a ready-made, relocatable Python that doesn't
 depend on the system one. The system Python can't be used — on macOS it
 might not even be present, and on Windows it almost never is. Pinned:
-release `20261110`, CPython **3.12.16** (the `install_only` variant),
+release `20261124`, CPython **3.12.16** (the `install_only` variant),
 markitdown **0.1.9**. The Python 3.12 line has compatible macOS x86_64 wheels
 for all dependencies, including `onnxruntime`, `pandas` and `lxml`.
 

@@ -12,8 +12,8 @@ pub-get:
 	cd core && dart pub get
 
 format:
-	cd app && dart format --set-exit-if-changed .
-	cd core && dart format --set-exit-if-changed .
+	cd app && dart format --set-exit-if-changed lib test
+	cd core && dart format --set-exit-if-changed lib test tool
 
 analyze:
 	cd app && flutter analyze
@@ -47,10 +47,11 @@ whisper:
 	./whisper/fetch.sh
 
 WHISPER_HOST_DIR := $(CURDIR)/whisper/native/host
+MARKITDOWN_PDFIUM_PATH ?= $(CURDIR)/pdfium/native/host/libpdfium.$(if $(filter Darwin,$(shell uname -s)),dylib,so)
 
 test: fetch-pdfium fetch-tesseract
 	cd app && flutter test
-	cd core && $(if $(wildcard $(TESSERACT_HOST_DIR)/*),MARKITDOWN_TESSERACT_DIR=$(TESSERACT_HOST_DIR)) $(if $(wildcard $(WHISPER_HOST_DIR)/*),MARKITDOWN_WHISPER_DIR=$(WHISPER_HOST_DIR)) MARKITDOWN_PDFIUM_PATH=$(CURDIR)/pdfium/native/host/libpdfium.$(if $(filter Darwin,$(shell uname -s)),dylib,so) dart test
+	cd core && $(if $(wildcard $(TESSERACT_HOST_DIR)/*),MARKITDOWN_TESSERACT_DIR=$(TESSERACT_HOST_DIR)) $(if $(wildcard $(WHISPER_HOST_DIR)/*),MARKITDOWN_WHISPER_DIR=$(WHISPER_HOST_DIR)) MARKITDOWN_PDFIUM_PATH="$(MARKITDOWN_PDFIUM_PATH)" dart test
 
 # Builds the Python sidecar for the host into sidecar/dist/<host>/ — see
 # docs/python-sidecar.md. Deliberately NOT part of verify/test: it
@@ -69,7 +70,7 @@ SIDECAR_DIR ?= $(CURDIR)/sidecar/dist/$(SIDECAR_HOST)
 
 .PHONY: compare-sidecar
 compare-sidecar: fetch-pdfium
-	cd core && dart pub get && MARKITDOWN_SIDECAR_DIR=$(SIDECAR_DIR) MARKITDOWN_PDFIUM_PATH=$(CURDIR)/pdfium/native/host/libpdfium.$(if $(filter Darwin,$(shell uname -s)),dylib,so) dart run tool/compare_sidecar.dart
+	cd core && dart pub get && MARKITDOWN_SIDECAR_DIR="$(SIDECAR_DIR)" MARKITDOWN_PDFIUM_PATH="$(MARKITDOWN_PDFIUM_PATH)" dart run tool/compare_sidecar.dart
 
 # Regenerates sidecar/locks/<host>.txt (versions and sha256 of all of the
 # sidecar's dependencies). Only on a deliberate update — see

@@ -11,9 +11,9 @@ of this is in [format-coverage.md](format-coverage.md).
 
 ## Statement
 
-**The file is converted on the device, and its content is never sent
-anywhere. The app only reaches out to the network in "link" mode — to
-fetch what a link that the person pasted or shared themselves points to.**
+**File conversion happens on the device. The app connects only for a
+user-requested link conversion, update check or download, or optional
+speech model download.**
 
 Before 0.9 the statement was stricter: "no networking code, no network
 permission." As of 0.9 (the author's decision from 2026-10-15: "anything
@@ -25,28 +25,24 @@ covers the whole app. So the guarantee moved from the OS level to the code
 level — and it's checked in CI just as automatically:
 
 - **All networking code lives in a single module, `core/lib/src/web/`.**
-  `WebFetcher` is the only place with an `HttpClient`; its requests are a
-  `GET` for the user's link and, for YouTube, a `POST` with the video ID to
-  fetch the caption list. Neither the file path nor its bytes ever go into
-  these requests: file converters never get a `WebFetcher` at all — it's
-  only passed into the registry for pages downloaded via a link
-  (`isolated_convert.dart`).
+  `WebFetcher` handles links. The update and model downloader sends only
+  HTTPS GET requests to GitHub or Hugging Face and their download hosts.
+  Local paths and file bytes stay in the conversion pipeline.
 - **CI fails if sockets or an HTTP client show up outside this module**
   (the "network only in core/lib/src/web/" step in `ci.yml`), and if a
   networking package shows up in the dependencies (`http`, `dio`,
   `firebase_*`, `sentry_*`...) — such a package would mean network access
   bypassing the module.
 - **Text recognition (OCR) and speech recognition are still on-device
-  only**, with the models bundled in the app and the native libraries built
-  without networking code (below). A link to audio gets downloaded, but
-  recognition still happens locally the same way.
+  only**. The bundled models are available offline. Speech recognition
+  also supports an optional model stored on the device after download.
 
 ## How this is nailed down in the build
 
 | platform | by what | how to verify |
 |---|---|---|
 | Android | `android.permission.INTERNET` is present as of 0.9 ("link" mode); no other network permissions (`ACCESS_NETWORK_STATE`, Wi-Fi) exist. `usesCleartextTraffic` is set so `http://` links also open | `aapt dump permissions app-release.apk` in the Android CI job. On the phone: "App info" → "Permissions". |
-| macOS | App Sandbox is enabled. `Release.entitlements` grants `network.client` for outgoing link requests. | `codesign -d --entitlements - 'MarkItDown UI.app'`; in CI — a grep against `Release.entitlements` |
+| macOS | App Sandbox is enabled. `Release.entitlements` grants `network.client` for outgoing requests. | `codesign -d --entitlements - 'MarkItDown UI.app'`; in CI — a grep against `Release.entitlements` |
 | iOS | platform deferred | — |
 | Windows | The offline installer bundles the application and its resources. The network guarantee rests on code checks. Network access is confined to `core/lib/src/web/`. | In CI: scan the source, `dart pub deps`, and scan `app/windows/` for `ws2_32`/`winhttp`/`wininet`/`internetClient` |
 | Linux | platform deferred | — |
@@ -105,17 +101,14 @@ tracked in [Operations](operations.md#macos-smoke-checks).
 
 ## What's not in the app
 
-And won't appear without a separate product decision: each item below is
-networking that isn't driven by a user's link but happens on its own, or
-sends document content outward:
+These features would send data in the background or move processing off
+the device and require a separate product decision.
 
 - **Analytics.** None at all, not even "anonymous."
 - **Crash reporting.** Tempting, but a crash report contains a stack trace,
   and a stack trace contains file names. An app that sends
   `lease-agreement-final.docx` outward on a crash violates exactly the
   promise it exists to keep.
-- **Update checking.** Updates are manual: a new version is downloaded from
-  GitHub Releases (no app stores — the author's decision).
 - **Image captioning via LLM and Azure Document Intelligence** — this is
   markitdown's main way of handling scans, and it's cloud-based.
 - **Audio transcription via a web API** (markitdown's built-in path). Our
@@ -140,6 +133,17 @@ sends document content outward:
   through whisper.cpp). The download limit is 1 GB, same as for an
   unpacked archive: otherwise an endless stream would eat up memory.
 
+## Updates and optional speech models
+
+- **Updates** checks the public GitHub release metadata on request. The
+  version comparison runs locally. On Windows and macOS the app verifies
+  the size and SHA-256 reported by GitHub before opening the package.
+  On Android the browser handles the APK download and the OS handles the
+  user's installation.
+- **Whisper Medium** downloads the file pinned by the current build in
+  its speech model manifest. The app checks the size and SHA-256 before
+  making the model available to whisper.cpp. Recognition uses local audio.
+
 ## What's stored on the device
 
 - **Conversion content** is kept in memory while in use. Copy places it
@@ -151,8 +155,9 @@ sends document content outward:
 - **Temporary input created by the sidecar and audio decoder** is deleted
   after use. Android's share plugin can hand over files from its cache.
 - **Model assets** copied out of the APK for OCR and transcription stay
-  in application support for reuse. The theme and language follow the
-  system.
+  in application support for reuse, alongside the optional speech model
+  if downloaded. Update packages downloaded by the app stay in its cache.
+  The theme and language follow the system.
 - **"Recent files" history**, if it's ever added — only paths and names,
   with the option to turn it off and clear it. Content — never.
 

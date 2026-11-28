@@ -37,7 +37,7 @@ architecture. See [macOS build and verification](operations.md#macos).
 | images and scanned PDFs: OCR | via external OCR / LLM | Tesseract via FFI, `rus+eng` (JPEG, PNG, BMP; GIF, WebP, TIFF — first frame via `package:image`; scanned PDF pages — rendered by PDFium) | — | all | ✅ Stage 6, 0.9 |
 | images: LLM caption | `_llm_caption` → OpenAI | — | — | — | ❌ network |
 | audio and video: metadata | `_audio_converter` (exiftool) | our own parsing: ID3v1/v2 + MPEG frames, FLAC, Ogg Vorbis/Opus, WAV, MP4/M4A/MOV/3GP | — | all | ✅ Stage 6 |
-| audio: transcription | `SpeechRecognition` → **Google web API** | whisper.cpp 1.9.5 via FFI, small model (q8_0), multilingual, with Silero VAD | — | all for WAV, MP3, FLAC, Ogg Vorbis and Opus. AAC is supported on Windows and Android. | ✅ 0.8 ([decisions](#transcription-decisions-08)) |
+| audio: transcription | `SpeechRecognition` → **Google web API** | whisper.cpp 1.9.6 via FFI, multilingual Whisper Small (q8_0) or optional Medium (q5_0), with Silero VAD | — | all for WAV, MP3, FLAC, Ogg Vorbis and Opus. AAC is supported on Windows and Android. | ✅ 0.8 ([decisions](#transcription-decisions-08)) |
 | PDF/documents via Azure DI | `_doc_intel_converter` | — | — | — | ❌ cloud |
 | Azure Content Understanding | `_cu_converter` | — | — | — | ❌ cloud |
 | YouTube | `_youtube_converter` + `youtube_transcript_api` | port: page metadata + captions via InnerTube ([decisions](#09-decisions-links)) | — | all, via link | ✅ 0.9 |
@@ -485,7 +485,7 @@ magnitude as on Mac.
 - **Where the libraries come from.** Android — the `.so` from the
   Tesseract4Android 4.9.0 AAR (Tesseract 5.5.1, exports the C API; ≈7.5 MB
   on arm64; LOAD segments aligned to 16 KB, as required by Android 15).
-  Desktop builds Tesseract 5.5.4 from source with `tesseract/build.sh`. The
+  Desktop builds Tesseract 5.5.5 from source with `tesseract/build.sh`. The
   vcpkg port and the UB Mannheim installer both pull in **libcurl**
   (Tesseract can fetch an image by URL), and we don't put a networking
   library into a no-network product. The build uses `DISABLE_CURL`,
@@ -592,9 +592,8 @@ small model; bundled in, not a separate package.
   `core/`, one engine on both Windows and Android — and identical results
   on both. faster-whisper is faster on CPU, but maintaining a second
   implementation for a single platform means double the maintenance and
-  inconsistent results. Version 1.9.5 (the latest at the time of 0.8, at
-  the author's request: a patch release, with fixes almost entirely in the
-  GPU backends).
+  inconsistent results. The engine and compatible model files are pinned
+  in `whisper/versions.sh`.
 - **Our own C shim `whisper/shim/` (`mdw.h`), rather than FFI straight on
   `whisper.h`.** `whisper_full_params` is a struct with about a hundred
   fields that changes between versions; mapping its layout in Dart would

@@ -16,7 +16,7 @@ publish_to: 'none'
 # https://developer.apple.com/library/archive/documentation/General/Reference/InfoPlistKeyReference/Articles/CoreFoundationKeys.html
 # In Windows, build-name is used as the major, minor, and patch parts
 # of the product and file versions while build-number is used as the build suffix.
-version: 0.11.1+16
+version: 0.11.2+17
 
 environment:
   sdk: ^3.8.1
@@ -68,6 +68,7 @@ flutter:
   # files next to the .exe; on Android they're copied from the APK on the
   # first OCR (lib/src/conversion/ocr_data.dart).
   assets:
+    - assets/brand/app-icon.png
     - assets/tessdata/
     # Speech-recognition models and their manifest — whisper/fetch.sh
     # (265 MB, not committed to the repository; the directory holds a

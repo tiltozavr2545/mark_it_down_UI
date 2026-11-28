@@ -114,9 +114,8 @@ jobs:
 
       # As of 0.9 the APK has INTERNET ("link" mode), and the guarantee rests
       # on the code: sockets and the HTTP client live only in
-      # core/lib/src/web/, where network access only follows a link the
-      # human gave. A new place with networking is a deliberate decision
-      # with an edit to this step, not something that slips in.
+      # core/lib/src/web/. Requests follow explicit link, update or model
+      # actions in the app.
       - name: сеть только в core/lib/src/web/
         run: |
           if grep -rnE '\b(HttpClient|HttpServer|HttpOverrides|Socket|RawSocket|SecureSocket|ServerSocket|RawDatagramSocket|WebSocket|InternetAddress|NetworkInterface)\b' \
@@ -303,8 +302,8 @@ jobs:
 
       - name: format
         run: |
-          (cd app && dart format --set-exit-if-changed .)
-          (cd core && dart format --set-exit-if-changed .)
+          (cd app && dart format --set-exit-if-changed lib test)
+          (cd core && dart format --set-exit-if-changed lib test tool)
 
       - name: analyze
         run: |
@@ -422,7 +421,8 @@ jobs:
           $releaseDir = (Resolve-Path 'app/build/windows/x64/runner/Release').Path
           $installDir = Join-Path $env:RUNNER_TEMP 'MarkItDown UI installer check'
           $log = Join-Path $env:RUNNER_TEMP 'markitdown-setup.log'
-          $arguments = "/VERYSILENT /SUPPRESSMSGBOXES /NORESTART /DIR=`"$installDir`" /LOG=`"$log`""
+          $shortcut = Join-Path ([Environment]::GetFolderPath('DesktopDirectory')) 'MarkItDown UI.lnk'
+          $arguments = "/VERYSILENT /SUPPRESSMSGBOXES /NORESTART /TASKS=desktopicon /DIR=`"$installDir`" /LOG=`"$log`""
           $setup = Start-Process -FilePath $installer -ArgumentList $arguments -Wait -PassThru
           if ($setup.ExitCode -ne 0) {
               if (Test-Path -LiteralPath $log) {
@@ -443,10 +443,17 @@ jobs:
               }
           }
           $exe = Join-Path $installDir 'markitdown_ui.exe'
+          if (-not (Test-Path -LiteralPath $shortcut -PathType Leaf)) {
+              throw "The installer did not create the requested desktop shortcut."
+          }
+          $shell = New-Object -ComObject WScript.Shell
+          if ($shell.CreateShortcut($shortcut).TargetPath -ne $exe) {
+              throw "The desktop shortcut points to the wrong executable."
+          }
           $uninstaller = Join-Path $installDir 'unins000.exe'
           $uninstall = Start-Process -FilePath $uninstaller -Wait -PassThru `
               -ArgumentList '/VERYSILENT /SUPPRESSMSGBOXES /NORESTART'
-          if ($uninstall.ExitCode -ne 0 -or (Test-Path -LiteralPath $exe)) {
+          if ($uninstall.ExitCode -ne 0 -or (Test-Path -LiteralPath $exe) -or (Test-Path -LiteralPath $shortcut)) {
               throw "MarkItDown UI uninstall failed (exit code $($uninstall.ExitCode))."
           }
 

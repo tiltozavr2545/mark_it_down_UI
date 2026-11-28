@@ -19,6 +19,13 @@ MODEL_COMMIT="5359861c739e955e79d9a303bcbc70fb988958b1"
 MODEL_URL="https://huggingface.co/ggerganov/whisper.cpp/resolve/${MODEL_COMMIT}/${MODEL_NAME}"
 MODEL_SHA256="49c8fb02b65e6049d5fa6c04f81f53b867b5ec9540406812c643f177317f779f"
 
+# Optional multilingual medium model. The build embeds this pin, not the
+# weights. Review it together with WHISPER_VERSION when changing the engine.
+OPTIONAL_MODEL_NAME="ggml-medium-q5_0.bin"
+OPTIONAL_MODEL_COMMIT="5359861c739e955e79d9a303bcbc70fb988958b1"
+OPTIONAL_MODEL_SIZE="539212467"
+OPTIONAL_MODEL_SHA256="19fea4b380c3a618ec4723c3eef2eb785ffba0d0538cf43f8f235e7b3b34220f"
+
 # Silero VAD (0.9 MB): cuts out silence before transcription. Without it,
 # Whisper "fills in" text that was never said during pauses ("To be
 # continued…").
@@ -28,9 +35,9 @@ VAD_URL="https://huggingface.co/ggml-org/whisper-vad/resolve/${VAD_COMMIT}/${VAD
 VAD_SHA256="2aa269b785eeb53a82983a20501ddf7c1d9c48e33ab63a41391ac6c9f7fb6987"
 
 # --- sources for build.sh ---
-WHISPER_VERSION="1.9.5"
+WHISPER_VERSION="1.9.6"
 WHISPER_URL="https://github.com/ggml-org/whisper.cpp/archive/refs/tags/v${WHISPER_VERSION}.tar.gz"
-WHISPER_SHA256="ff1a9053feb509ff9d7729703355541ae9690073a6b1c40eb692c962e0dc1720"
+WHISPER_SHA256="7ab15dc88022d2425ad94dcffd8abbf1b6d7018089b4e48d6b40780738e0b445"
 
 # Audio decoders (shim/mdw_decode.c): WAV, MP3, FLAC and Ogg Vorbis go via
 # miniaudio (dr_wav/dr_mp3/dr_flac + stb_vorbis), Ogg Opus via libopus.

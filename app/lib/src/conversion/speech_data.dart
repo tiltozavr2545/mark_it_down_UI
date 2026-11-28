@@ -23,8 +23,81 @@ Future<TranscriptionSettings?>? _settings;
 /// Called only for audio, not on startup like OCR: on Android the first
 /// call after install copies a 265 MB model from the APK to disk — seconds
 /// that someone converting a PDF doesn't need to spend.
-Future<TranscriptionSettings?> transcriptionSettings() =>
-    _settings ??= _prepare();
+Future<TranscriptionSettings?> transcriptionSettings() async {
+  final bundled = await (_settings ??= _prepare());
+  if (bundled == null) return null;
+  try {
+    final optional = await optionalSpeechModel();
+    if (optional != null && await optional.isEnabled()) {
+      return TranscriptionSettings(
+        modelPath: optional.file.path,
+        vadModelPath: bundled.vadModelPath,
+        tempDir: bundled.tempDir,
+      );
+    }
+  } on FileSystemException {
+    // A missing or inaccessible optional model leaves the bundled one usable.
+  }
+  return bundled;
+}
+
+Future<Map<String, dynamic>?> _loadManifest() async {
+  try {
+    return jsonDecode(await rootBundle.loadString(_manifest));
+  } on FlutterError {
+    return null; // build without models (whisper/fetch.sh wasn't run)
+  }
+}
+
+Future<OptionalSpeechModel?>? _optionalModel;
+
+Future<OptionalSpeechModel?> optionalSpeechModel() =>
+    _optionalModel ??= _prepareOptionalModel();
+
+Future<OptionalSpeechModel?> _prepareOptionalModel() async {
+  try {
+    final manifest = await _loadManifest();
+    final optional = manifest?['optional'];
+    if (optional is! Map<String, dynamic>) return null;
+    final model = WhisperModelDownload.fromManifest(optional);
+    final support = await getApplicationSupportDirectory();
+    return OptionalSpeechModel._(model, support);
+  } on Object {
+    _optionalModel = null;
+    return null;
+  }
+}
+
+class OptionalSpeechModel {
+  final WhisperModelDownload download;
+  final Directory _directory;
+
+  OptionalSpeechModel._(this.download, Directory support)
+    : _directory = Directory(
+        p.join(
+          support.path,
+          'whisper-optional',
+          '${download.engineVersion}-${download.sha256}',
+        ),
+      );
+
+  File get file => File(p.join(_directory.path, download.fileName));
+  File get _disabled => File(p.join(_directory.path, 'use-bundled'));
+
+  Future<bool> isInstalled() async =>
+      await file.exists() && await file.length() == download.size;
+
+  Future<bool> isEnabled() async =>
+      await isInstalled() && !await _disabled.exists();
+
+  Future<void> setEnabled(bool enabled) async {
+    if (enabled) {
+      if (await _disabled.exists()) await _disabled.delete();
+    } else {
+      await _disabled.writeAsString('', flush: true);
+    }
+  }
+}
 
 class _Model {
   final String file;
@@ -43,12 +116,8 @@ class _Model {
 
 Future<TranscriptionSettings?> _prepare() async {
   try {
-    final Map<String, dynamic> manifest;
-    try {
-      manifest = jsonDecode(await rootBundle.loadString(_manifest));
-    } on FlutterError {
-      return null; // build without models (whisper/fetch.sh wasn't run)
-    }
+    final manifest = await _loadManifest();
+    if (manifest == null) return null;
     final model = _Model(manifest['model'] as Map<String, dynamic>);
     final vad = _Model(manifest['vad'] as Map<String, dynamic>);
     final (modelPath, vadPath) = Platform.isAndroid

@@ -14,7 +14,8 @@ Requires Windows 10 or later with support for x64 apps.
    without administrator rights and includes Python and the offline models.
 2. If SmartScreen shows "Windows protected your PC" for the unsigned
    installer, choose **"More info" → "Run anyway"**.
-3. Open **MarkItDown UI** from the Start menu.
+3. Select **Create a desktop shortcut** during setup if you want one.
+   Open **MarkItDown UI** from the Start menu or your new shortcut.
 
 The first `xls` or `msg` conversion may take a few seconds while Windows
 Defender scans the bundled Python.
@@ -30,8 +31,9 @@ shows progress and lets you stop the transcription at any time.
    this source if Android asks.
 2. Requires Android 6.0+ and an arm64 processor (practically any phone
    from recent years).
-3. If Android reports a signature mismatch, uninstall the previous
-   build before installing the new one.
+3. If Android reports a signature mismatch, save any results you want
+   to keep before uninstalling the previous build and installing the
+   new APK. Uninstalling removes app data.
 
 A file can be opened in the app with the "Choose file" button or via
 "Share" from any other app; a link can be shared from YouTube or a
@@ -59,11 +61,8 @@ extracts metadata from AAC media such as M4A and MP4.
 
 ### Files never leave the device
 
-Files are converted on-device; OCR and speech recognition are too, with
-the models shipped inside the app. The app reaches the internet only in
-"Paste link" mode (or when a link is shared from YouTube or a browser) —
-for the page or file that link points to. That's why the Android build
-has the `INTERNET` permission; that all networking code lives in a single
-module and never touches your files is checked by CI on every commit.
-Details —
+File conversion, OCR and speech recognition run on your device. The app
+connects when you request a link conversion, check for or download an
+update, or download Whisper Medium. CI checks that networking code
+lives in a single module. See
 [offline-and-privacy.md](https://github.com/tiltozavr2545/mark_it_down_UI/blob/main/docs/offline-and-privacy.md).

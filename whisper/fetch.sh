@@ -52,7 +52,14 @@ size_of() { wc -c <"$1" | tr -d ' '; }
 cat >"${ASSETS_DIR}/models.json" <<JSON
 {
   "model": {"file": "${MODEL_NAME}", "size": $(size_of "${ASSETS_DIR}/${MODEL_NAME}"), "sha256": "${MODEL_SHA256}"},
-  "vad": {"file": "${VAD_NAME}", "size": $(size_of "${ASSETS_DIR}/${VAD_NAME}"), "sha256": "${VAD_SHA256}"}
+  "vad": {"file": "${VAD_NAME}", "size": $(size_of "${ASSETS_DIR}/${VAD_NAME}"), "sha256": "${VAD_SHA256}"},
+  "optional": {
+    "engine": "${WHISPER_VERSION}",
+    "file": "${OPTIONAL_MODEL_NAME}",
+    "revision": "${OPTIONAL_MODEL_COMMIT}",
+    "size": ${OPTIONAL_MODEL_SIZE},
+    "sha256": "${OPTIONAL_MODEL_SHA256}"
+  }
 }
 JSON
 

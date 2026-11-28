@@ -37,18 +37,12 @@ an Android APK and macOS DMGs for Intel and Apple Silicon. See
 
 ## Environment constraints
 
-- **The main constraint is product-driven, not technical: files never
-  leave the device, and the network is reached only via an explicit
-  link.** Since 0.9 (author's decision from 2026-10-15) there is a "link"
-  mode: download the page/file/YouTube video that a pasted or shared link
-  points to. All networking code lives in `core/lib/src/web/` (checked by
-  CI). Any proposal that would need the network beyond that — analytics,
-  crash reporting, update checks, downloading an ML model on demand, cloud
-  OCR, LLM-generated captions (the last of which the author explicitly
-  rejected) — conflicts with the product; see
-  [docs/offline-and-privacy.md](docs/offline-and-privacy.md). Don't propose
-  it; if it seems unavoidable, that's a reason to discuss it, not to work
-  around it.
+- **Files never leave the device.** The app uses the network only for
+  explicit link conversion, update checks and downloads, and the optional
+  speech model download. All networking code lives in `core/lib/src/web/`
+  (checked by CI). Background requests, analytics, crash reporting and
+  cloud conversion conflict with the product. See
+  [docs/offline-and-privacy.md](docs/offline-and-privacy.md).
 - **Windows builds run on `windows-2022`.** Flutter builds Windows apps
   on Windows. Use the CI artifact for manual checks on the author's
   Windows machine, and the APK for checks on the author's phone. Linux
@@ -80,12 +74,10 @@ an Android APK and macOS DMGs for Intel and Apple Silicon. See
   Tesseract builds (vcpkg, UB Mannheim): they bundle libcurl.
   `make tesseract` builds it locally (~10 minutes, needs cmake); without
   it, OCR tests are skipped, and `make verify` still passes.
-- **Speech recognition is whisper.cpp via FFI only, with the model in the
-  bundle.** Don't suggest faster-whisper (Python is desktop-only), nor
-  downloading the model on demand (the network is only used for the
-  user's own links, not for internal downloads). `make whisper` takes
-  ≈10 minutes to build and 265 MB of models, and isn't part of
-  `make verify`; without it, `speech_test.dart` is skipped.
+- **Speech recognition uses whisper.cpp via FFI.** The bundled model works
+  offline. The optional model is pinned to the build's engine and downloaded
+  only on request. `make whisper` builds the engine and fetches the bundled
+  models (265 MB). Without them, `speech_test.dart` is skipped.
 - **Python is needed only for the sidecar, and only on desktop** (Stage 4;
   on Windows — Stage 5).
   The system Python isn't used — a relocatable one from
@@ -110,8 +102,7 @@ an Android APK and macOS DMGs for Intel and Apple Silicon. See
   CI and is not up for debate: fast tests, running inside an isolate, and
   the ability to build a CLI all depend on it. If you need something from
   Flutter, the code is in the wrong package.
-- **The "network only via link" check has been in CI since the first
-  commit, not once dependencies grew to thirty.** Failing steps: a
+- **CI checks where the app can access the network.** Failing steps: a
   networking package showing up in `dart pub deps`, an `HttpClient`/socket
   outside `core/lib/src/web/`, a networking permission beyond `INTERNET`
   in the built APK; the commands are in

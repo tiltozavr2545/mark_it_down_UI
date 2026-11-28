@@ -21,7 +21,8 @@ as work proceeds. What landed in which version — see
 - [ ] Stage 6 — Images and audio (0.6) — released in `v0.6.0`: EXIF, OCR, and audio are done; manual verification (item 4) isn't checked off
 - [ ] Stage 7 — Polish and release (1.0) — local file-size limit removed,
   redesigned workspace and both batch output modes implemented,
-  GitHub Releases packaging configured for Windows, Android and macOS
+  GitHub Releases packaging and user-initiated updates implemented for
+  Windows, Android and macOS
 - [ ] Speech recognition (0.8) — outside the original plan, requested by the author: done, manual verification (item 6) isn't checked off
 
 Windows and Android became the primary targets after Stage 4. Current
@@ -548,6 +549,8 @@ build for Windows and Android.
 4. Linux — if there's ever something to build it on (Windows will already
    be past Stage 5 by this point).
 5. GitHub Releases distributes a Windows x64 EXE installer from 0.11.1,
-   an Android arm64 APK and two ad-hoc signed macOS DMGs. See the
+   an Android arm64 APK and two ad-hoc signed macOS DMGs. The toolbar
+   opens updates and the optional speech model. Windows setup offers
+   a desktop shortcut. See the
    [release checklist](operations.md#release) for the current workflow.
 6. A README with screenshots and an honest bundle size per platform.

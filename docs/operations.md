@@ -70,7 +70,7 @@ reason unrelated to the code. For a manual check, download
 run the installer, and launch the app from the Start menu. The conversion
 checklist is in item 8 of Stage 5.
 
-**The "network only via a link" check** is not a formality but the
+**The networking boundary check** is part of the
 product's main guarantee (see
 [offline-and-privacy.md](offline-and-privacy.md)). Before 0.9 this was a
 "no network" check (no `INTERNET` in the APK); with "link" mode, the
@@ -151,25 +151,25 @@ a separate step only on `pull_request` (the base branch is fetched via
 
 | Component | Pinned version | Build settings |
 |---|---|---|
-| PDFium for Windows, Android and standalone host tests | `160.0.8165.0` (`chromium/8165`) | [`pdfium/fetch.sh`](../pdfium/fetch.sh) |
+| PDFium for Windows, Android and standalone host tests | `160.0.8179.0` (`chromium/8179`) | [`pdfium/fetch.sh`](../pdfium/fetch.sh) |
 | PDFium in the macOS DMGs | Native library from `pypdfium2==5.11.0` | [macOS wheel locks](../sidecar/locks/) and [`tool/package_macos.sh`](../tool/package_macos.sh) |
-| Desktop OCR | Tesseract 5.5.4, Leptonica 1.87.0, libpng 1.6.59, libjpeg-turbo 3.2.1, zlib 1.4 on Windows | [`tesseract/versions.sh`](../tesseract/versions.sh) |
+| Desktop OCR | Tesseract 5.5.5, Leptonica 1.87.0, libpng 1.6.59, libjpeg-turbo 3.2.1, zlib 1.4 on Windows | [`tesseract/versions.sh`](../tesseract/versions.sh) |
 | Android OCR | Tesseract4Android 4.9.0 (Tesseract 5.5.1) | [`tesseract/versions.sh`](../tesseract/versions.sh) |
-| Speech | whisper.cpp 1.9.5, Whisper small q8_0, Silero VAD 6.2.0, miniaudio 0.11.26, Opus 1.6.1 | [`whisper/versions.sh`](../whisper/versions.sh) |
-| Desktop sidecar | MarkItDown 0.1.9, CPython 3.12.16 | [`sidecar/common.sh`](../sidecar/common.sh), [wheel locks](../sidecar/locks/) |
+| Speech | whisper.cpp 1.9.6, Whisper small q8_0, Silero VAD 6.2.0, miniaudio 0.11.26, Opus 1.6.1 | [`whisper/versions.sh`](../whisper/versions.sh) |
+| Desktop sidecar | MarkItDown 0.1.9, CPython 3.12.16 from python-build-standalone 20261124 | [`sidecar/common.sh`](../sidecar/common.sh), [wheel locks](../sidecar/locks/) |
 | Dart archives and images | `archive` ^4.7.1, `image` ^4.13.1 | [`core/pubspec.yaml`](../core/pubspec.yaml) |
 
 After changing a native pin, rebuild the affected host libraries before
 `make verify`. The PDFium fetch script verifies archives by SHA-256 and
-refreshes installed files when the pinned archive changes. For a sidecar
-update, regenerate the wheel locks, run its integration tests, and review
+refreshes installed files when the pinned archive changes. When updating
+sidecar packages, regenerate the wheel locks. For any sidecar update, run
+its integration tests and review
 the [fixture comparison](python-sidecar.md#lock-file-reproducibility).
 
-The dependency update was checked on macOS x86_64 with Dart and Flutter
-tests, native OCR and speech tests, and the real Python sidecar. The
-Android arm64 APK built with the updated native libraries. Windows wheels
-were checked against the lock. The Windows build and device checks belong
-to CI and the manual platform checklists.
+Local verification on macOS 12.7.6 covered both Dart packages, native OCR
+and speech, and the signed Python sidecar. The Android arm64 APK built
+with the new native libraries. CI checks the Windows build and both macOS
+DMGs. Use the platform checklists for device testing.
 
 ## Keys and secrets
 
@@ -273,14 +273,10 @@ macOS 13 as its minimum. Use the locked wheel to test the same PDFium as
 the DMG on either Mac architecture. Run from the repository root.
 
 ```bash
-make pub-get format analyze
 make tesseract fetch-tesseract whisper sidecar
-(cd app && flutter test)
-export MARKITDOWN_TESSERACT_DIR="$PWD/tesseract/native/host"
-export MARKITDOWN_WHISPER_DIR="$PWD/whisper/native/host"
 export MARKITDOWN_SIDECAR_DIR="$PWD/sidecar/dist/macos-$(uname -m)"
 export MARKITDOWN_PDFIUM_PATH="$MARKITDOWN_SIDECAR_DIR/lib/pypdfium2_raw/libpdfium.dylib"
-(cd core && dart test)
+make verify
 ```
 
 #### Signing and sandbox
@@ -295,8 +291,8 @@ settings. [Apple's guide](https://support.apple.com/en-us/102445)
 
 The release app uses App Sandbox. `files.user-selected.read-write`
 allows saving Markdown to a location selected by the user.
-`network.client` is for outgoing connections in link mode. The sidecar
-inherits the app's sandbox and reads input from the app's temporary
+`network.client` allows user-requested link, update and model downloads.
+The sidecar inherits the app's sandbox and reads input from the app's temporary
 directory because access granted by a file picker belongs to the app.
 
 #### macOS smoke checks

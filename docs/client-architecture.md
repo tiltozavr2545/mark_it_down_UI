@@ -74,8 +74,8 @@ Three consequences follow from this, and they're easy to forget:
   recognition (0.8) is built the same way: whisper.cpp is FFI inside the
   isolate, the main isolate prepares the models (`speech_data.dart`, only
   when an audio file arrives), and `TranscriptionSettings` goes into the
-  isolate. On macOS the libraries live in `Contents/Frameworks`, and both
-  sets of models are read from `App.framework/Resources/flutter_assets`.
+  isolate. On macOS the libraries live in `Contents/Frameworks`. The app
+  reads bundled models from `App.framework/Resources/flutter_assets`.
 - **Cancellation.** A user who drops a gigabyte-sized archive into the
   window needs to be able to press "Cancel." `Isolate.run` can't be
   cancelled — which means long-running formats need a long-lived isolate
@@ -213,6 +213,24 @@ The sidecar removes temporary input it creates, including on failure.
 Android's share plugin can provide paths from its temporary cache. OCR
 and speech models copied out of the APK are kept in application support
 so later conversions can reuse them.
+
+## Updates and speech models
+
+The workspace header opens **Updates** and **Speech models**.
+`product_dialogs.dart` checks the latest stable GitHub release when the
+user opens **Updates**. The native runners provide the installed version.
+Windows and macOS download their installer or disk image to the app
+cache, validate the size and SHA-256, and open the package on request.
+Android hands the versioned APK URL to the browser.
+
+`whisper/fetch.sh` writes the engine version, model revision, byte count
+and SHA-256 into the bundled speech manifest. The app installs the
+verified optional model into application support under the engine version
+and digest. `speech_data.dart` chooses the model for each new transcription.
+Switching to the built-in model keeps the downloaded copy available.
+
+The product downloader shares the network boundary in
+[Offline and privacy](offline-and-privacy.md#updates-and-optional-speech-models).
 
 ## Theme and localization
 

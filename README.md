@@ -44,14 +44,16 @@ a messaging app with no extension, or a `.docx` renamed to `.pdf`, still
 opens correctly. Text in scans and photos is recognized (OCR), speech in
 audio is transcribed; both happen on-device as well.
 
-**Files never leave the device — this is a verifiable property of the
-code, not a promise.** The app reaches the internet only in "link" mode,
-and only for what the link points to; all networking code lives in a
-single module, and CI checks on every commit that there is no network
-access outside it and that no networking packages have crept into the
-dependencies. Before 0.9 the Android build had no `INTERNET` permission at
-all; with "link" mode it now does. Details and honest caveats are in
+**Files never leave the device.** The app connects when you convert a link,
+check for or download an update, or download the optional speech model.
+CI checks that networking code stays in a single module and that no
+networking packages appear in app dependencies. See
 [docs/offline-and-privacy.md](docs/offline-and-privacy.md).
+
+Open **Speech models** in the toolbar to download Whisper Medium (539 MB).
+It may improve transcription and uses more memory and CPU. You can switch
+back to the built-in Whisper Small at any time. The downloaded model
+stays on disk when you switch back.
 
 The foundation is [microsoft/markitdown](https://github.com/microsoft/markitdown):
 the decisions about how a document maps onto Markdown come from there. But
@@ -67,8 +69,8 @@ Stages 0–5 are closed, Stage 6 (images, audio, OCR) has shipped, and
 **Stage 7 — polish** is in progress. 0.8 added offline speech recognition.
 0.9 added link conversion, 0.10 added merging, and 0.10.1 added PDF
 tables to the Dart converter. 0.11.0 redesigned the workspace and added
-batch export. The current source version is `0.11.1+16`.
-See [the 0.11.1 notes](CHANGELOG.md#0111--windows-installer).
+batch export. 0.11.1 introduced the Windows installer. See
+the [changelog](CHANGELOG.md) for current release notes.
 
 | platform | status |
 |---|---|
@@ -127,7 +129,8 @@ Requires Windows 10 or later with support for x64 apps.
    Windows account without administrator rights.
 2. If SmartScreen shows "Windows protected your PC" for the unsigned
    installer, choose **"More info" → "Run anyway"**.
-3. Open **MarkItDown UI** from the Start menu.
+3. Select **Create a desktop shortcut** during setup if you want one.
+   **MarkItDown UI** is also available in the Start menu.
 
 Earlier Windows releases are ZIP downloads. Extract the whole archive
 and run `markitdown_ui.exe` from the extracted folder.
@@ -169,6 +172,14 @@ To build the APK yourself, see "Development" below.
 PDFium, OCR, the speech models and Python are included. Speech
 transcription on macOS supports MP3, FLAC, Ogg and WAV. AAC audio in M4A
 and MP4 returns metadata only.
+
+### Updates
+
+Open **Updates** in the toolbar to check GitHub Releases. Windows downloads
+and opens the installer. macOS downloads the DMG for the running app's
+architecture. Open it, quit MarkItDown UI and replace the app in
+**Applications**. Android opens the APK download in your browser for you
+to install manually.
 
 ## Development
 

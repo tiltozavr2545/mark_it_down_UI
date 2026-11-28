@@ -110,11 +110,179 @@ abstract class AppLocalizations {
   /// **'Convert documents, images, audio and links to .md.'**
   String get workspaceIntro;
 
-  /// No description provided for @localProcessing.
+  /// No description provided for @updatesTitle.
   ///
   /// In en, this message translates to:
-  /// **'Files stay on this device'**
-  String get localProcessing;
+  /// **'Updates'**
+  String get updatesTitle;
+
+  /// No description provided for @updateInstalledVersion.
+  ///
+  /// In en, this message translates to:
+  /// **'Installed version {version}'**
+  String updateInstalledVersion(String version);
+
+  /// No description provided for @updateChecking.
+  ///
+  /// In en, this message translates to:
+  /// **'Checking GitHub for updates…'**
+  String get updateChecking;
+
+  /// No description provided for @updateCheckButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Check for updates'**
+  String get updateCheckButton;
+
+  /// No description provided for @updateCurrent.
+  ///
+  /// In en, this message translates to:
+  /// **'You have the latest version.'**
+  String get updateCurrent;
+
+  /// No description provided for @updateAvailable.
+  ///
+  /// In en, this message translates to:
+  /// **'Version {version} is available. Download size: {size} MB.'**
+  String updateAvailable(String version, int size);
+
+  /// No description provided for @updateDownloadButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Download update'**
+  String get updateDownloadButton;
+
+  /// No description provided for @updateReady.
+  ///
+  /// In en, this message translates to:
+  /// **'The update is ready to install. Save any open results before continuing.'**
+  String get updateReady;
+
+  /// No description provided for @updateInstallButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Install update'**
+  String get updateInstallButton;
+
+  /// No description provided for @updateOpenDmg.
+  ///
+  /// In en, this message translates to:
+  /// **'Open disk image'**
+  String get updateOpenDmg;
+
+  /// No description provided for @updateMacInstructions.
+  ///
+  /// In en, this message translates to:
+  /// **'Quit MarkItDown UI after opening the disk image. Then drag the new app into Applications and choose Replace.'**
+  String get updateMacInstructions;
+
+  /// No description provided for @updateAndroidDownload.
+  ///
+  /// In en, this message translates to:
+  /// **'Open APK download'**
+  String get updateAndroidDownload;
+
+  /// No description provided for @updateAndroidInstructions.
+  ///
+  /// In en, this message translates to:
+  /// **'Open the downloaded APK to install the update. If Android reports a signature mismatch, save your results before reinstalling. Uninstalling deletes app data.'**
+  String get updateAndroidInstructions;
+
+  /// No description provided for @updateLinkFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not open the download link. Check that a browser is available and try again.'**
+  String get updateLinkFailed;
+
+  /// No description provided for @updateFollowInstaller.
+  ///
+  /// In en, this message translates to:
+  /// **'Follow the prompts in the installer to finish updating.'**
+  String get updateFollowInstaller;
+
+  /// No description provided for @updateUnsupported.
+  ///
+  /// In en, this message translates to:
+  /// **'In-app updates are unavailable for this build.'**
+  String get updateUnsupported;
+
+  /// No description provided for @updateCheckFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not check for updates. Check your connection and try again.'**
+  String get updateCheckFailed;
+
+  /// No description provided for @updateDownloadFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not download or verify the update. Check your connection and free disk space, then try again.'**
+  String get updateDownloadFailed;
+
+  /// No description provided for @updateOpenFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not open the installer. Check that the downloaded file is available and try again.'**
+  String get updateOpenFailed;
+
+  /// No description provided for @closeMaintenance.
+  ///
+  /// In en, this message translates to:
+  /// **'Close'**
+  String get closeMaintenance;
+
+  /// No description provided for @maintenanceProgress.
+  ///
+  /// In en, this message translates to:
+  /// **'Downloading… {percent}%'**
+  String maintenanceProgress(int percent);
+
+  /// No description provided for @speechModelsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Speech models'**
+  String get speechModelsTitle;
+
+  /// No description provided for @speechModelWarning.
+  ///
+  /// In en, this message translates to:
+  /// **'Whisper Medium may improve transcription. The download takes {size} MB. Transcription uses more RAM and CPU and may run more slowly.'**
+  String speechModelWarning(int size);
+
+  /// No description provided for @speechModelDownloadButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Download Whisper Medium'**
+  String get speechModelDownloadButton;
+
+  /// No description provided for @speechModelUse.
+  ///
+  /// In en, this message translates to:
+  /// **'Use Whisper Medium'**
+  String get speechModelUse;
+
+  /// No description provided for @speechModelNext.
+  ///
+  /// In en, this message translates to:
+  /// **'Takes effect on the next transcription.'**
+  String get speechModelNext;
+
+  /// No description provided for @speechModelBundled.
+  ///
+  /// In en, this message translates to:
+  /// **'The next transcription will use the built-in model. Whisper Medium stays downloaded.'**
+  String get speechModelBundled;
+
+  /// No description provided for @speechModelUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'This build has no optional speech model.'**
+  String get speechModelUnavailable;
+
+  /// No description provided for @speechModelFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not prepare Whisper Medium. Check your connection and free disk space, then try again.'**
+  String get speechModelFailed;
 
   /// No description provided for @dropTitle.
   ///

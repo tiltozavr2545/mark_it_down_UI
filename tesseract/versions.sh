@@ -4,9 +4,8 @@
 # changelog), not a background task: the OCR result on the fixtures
 # depends on the engine and model versions.
 #
-# The engine on both platforms is Tesseract 5.5.1: on Android it's built
-# by Tesseract4Android 4.9.0, on desktop by build.sh from the same
-# sources.
+# Desktop builds use the pinned upstream Tesseract source. Android uses
+# the native libraries from the pinned Tesseract4Android package.
 # shellcheck shell=bash disable=SC2034
 
 # --- models (tessdata_fast: 4-5x lighter than tessdata_best, with almost
@@ -46,9 +45,9 @@ LEPTONICA_VERSION="1.87.0"
 LEPTONICA_URL="https://github.com/DanBloomberg/leptonica/releases/download/${LEPTONICA_VERSION}/leptonica-${LEPTONICA_VERSION}.tar.gz"
 LEPTONICA_SHA256="c73363397f96eb1295602bf44d708a994ad42046c791bf03ea0505d829bdb6a7"
 
-TESSERACT_VERSION="5.5.4"
+TESSERACT_VERSION="5.5.5"
 TESSERACT_URL="https://github.com/tesseract-ocr/tesseract/archive/refs/tags/${TESSERACT_VERSION}.tar.gz"
-TESSERACT_SHA256="a8dbf8b8c8ee427ff6ad1d99116502feaf59440af1adb893caf60a6576826cf4"
+TESSERACT_SHA256="b02cf6f37cfc95be5bf7e4b2d39e51997b1ac41f7beb4e2bd16777bb67561c79"
 
 # A download-with-sha256-check shared by both scripts. The cache lives in
 # tesseract/cache/ (in .gitignore); running again doesn't re-download.

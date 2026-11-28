@@ -1,6 +1,10 @@
 #include "flutter_window.h"
 
+#include <flutter/method_channel.h>
+#include <flutter/standard_method_codec.h>
+
 #include <optional>
+#include <string>
 
 #include "flutter/generated_plugin_registrant.h"
 
@@ -25,6 +29,19 @@ bool FlutterWindow::OnCreate() {
     return false;
   }
   RegisterPlugins(flutter_controller_->engine());
+  flutter::MethodChannel<flutter::EncodableValue> update_channel(
+      flutter_controller_->engine()->messenger(), "markitdown_ui/update",
+      &flutter::StandardMethodCodec::GetInstance());
+  update_channel.SetMethodCallHandler([](const auto& call, auto result) {
+    if (call.method_name() == "version") {
+      const auto version = std::to_string(FLUTTER_VERSION_MAJOR) + "." +
+                           std::to_string(FLUTTER_VERSION_MINOR) + "." +
+                           std::to_string(FLUTTER_VERSION_PATCH);
+      result->Success(flutter::EncodableValue(version));
+    } else {
+      result->NotImplemented();
+    }
+  });
   SetChildContent(flutter_controller_->view()->GetNativeWindow());
 
   flutter_controller_->engine()->SetNextFrameCallback([&]() {

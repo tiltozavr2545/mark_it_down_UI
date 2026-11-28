@@ -12,7 +12,7 @@ set -euo pipefail
 # developer's machine run today shouldn't silently get swapped out in a
 # month. Bumping the version is a deliberate action, not something that
 # happens in the background.
-PDFIUM_TAG="chromium%2F8165"
+PDFIUM_TAG="chromium%2F8179"
 BASE_URL="https://github.com/bblanchon/pdfium-binaries/releases/download/${PDFIUM_TAG}"
 
 ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
@@ -60,13 +60,13 @@ fetch() (
 # copy into the build next to the .exe.
 case "$(uname -s)" in
   Darwin) fetch "pdfium-mac-x64.tgz" \
-    "07285915b564e46a432a9909dbc1f15892885ca6489e3faeefc70dee77ed371a" \
+    "b29bbfe37efcad5b443fa3556c0485ec96fc1992d5b19d84df49d48fbed1d0d2" \
     "${HOST_DIR}" "libpdfium.dylib" ;;
   Linux) fetch "pdfium-linux-x64.tgz" \
-    "ba7865e16c0271daab75256790be06c26272190afe6e2a70eae0bb39bb99089c" \
+    "b4766a6bf2856efbcc6c3cc7d6ae9022bdc6bb36ddc1acdd92d1f1873f773f4b" \
     "${HOST_DIR}" "libpdfium.so" ;;
   MINGW* | MSYS*) fetch "pdfium-win-x64.tgz" \
-    "ca7338ae7779b8b1b82f4580305c4d762d214f8df1d54b47647fe3cc75989ded" \
+    "836a77c9053f624839c66010cddea7b675628a36b8831d2330178bb169d241b6" \
     "${HOST_DIR}" "pdfium.dll" "bin" ;;
   *)
     echo "pdfium: неизвестная платформа для dev-сборки: $(uname -s)" >&2
@@ -76,5 +76,5 @@ esac
 
 # For the app's Android build — always arm64, regardless of the host.
 fetch "pdfium-android-arm64.tgz" \
-  "ce4f17fea8881cdf163950748ab90854cf33f296309fab68de9441a1d41ff6cc" \
+  "e74f8d3deb968dcf7e09a15152f19393df932ffc4e519149e61e8e0ee15c9753" \
   "${JNI_DIR}" "libpdfium.so"

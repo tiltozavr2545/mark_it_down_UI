@@ -7,7 +7,7 @@
 # reference that changes silently isn't a reference at all. Bumping the
 # version is a deliberate action, done together with re-checking fixtures
 # and updating the lock file (make sidecar-lock, see docs/python-sidecar.md).
-PBS_TAG="20261110"
+PBS_TAG="20261124"
 PY_VERSION="3.12.16"
 MARKITDOWN_VERSION="0.1.9"
 MARKITDOWN_EXTRAS="pdf,docx,xlsx,xls,pptx,outlook"
@@ -27,20 +27,20 @@ PY_REL="python/bin/python3"
 case "$(uname -s)-$(uname -m)" in
   Darwin-x86_64)
     HOST="macos-x86_64"; TRIPLE="x86_64-apple-darwin"
-    SHA256="83f2922437e6d546d0fcdb8c11f150a8e52787e8d9ea8651b1974e20908eb1bc" ;;
+    SHA256="ccce24cfd3f56f62561d2c9480fcc567ca3a9bac68450cd73e11aeb631befa1f" ;;
   Darwin-arm64)
     HOST="macos-arm64"; TRIPLE="aarch64-apple-darwin"
-    SHA256="e956e60bc9465d577ef8062059aa05cd3a2665b4b8678a2ed24e432368330b8f" ;;
+    SHA256="431b99a9c2cdd37ad9b06e425be0e520d2dbce0552abe454257abef592fe3634" ;;
   Linux-x86_64)
     HOST="linux-x86_64"; TRIPLE="x86_64-unknown-linux-gnu"
-    SHA256="c2f87d4b4e8db3abddb0f116c6ccfc503d0cbdbb9ee8faacddad1b679ec12e99" ;;
+    SHA256="6774c7f49ee21c1723f7ac91961a5bf9f3ee3ae6e4d82ff58bd358958b546461" ;;
   Linux-aarch64)
     HOST="linux-aarch64"; TRIPLE="aarch64-unknown-linux-gnu"
-    SHA256="4792f81750282597fb2a3389fe18b945ed2ba6aad5e45ad406d122c58cb33081" ;;
+    SHA256="2e6b3576f96d5b8861e4c265ea6db3d19eb24027bbd6c22f044544989444b20b" ;;
   # Git Bash (CI on windows-latest, Stage 5): uname -s is MINGW64_NT-…/MSYS_NT-….
   MINGW*-x86_64 | MSYS*-x86_64)
     HOST="windows-x86_64"; TRIPLE="x86_64-pc-windows-msvc"
-    SHA256="e23fe5b16926de1d81661b1a97352e89fb167549c55a6825796ccd0f32ec7f1b"
+    SHA256="8152ff5b6c6c044ddbbaa3531dda59cb9ce5bd6cb670d4c9ac2e3ab91afa8778"
     PY_REL="python/python.exe" ;;
   *)
     echo "sidecar: неизвестный хост: $(uname -s)-$(uname -m)" >&2

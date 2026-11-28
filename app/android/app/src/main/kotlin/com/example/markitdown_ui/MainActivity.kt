@@ -23,7 +23,30 @@ class MainActivity : FlutterActivity() {
                     else -> result.notImplemented()
                 }
             }
+        MethodChannel(flutterEngine.dartExecutor.binaryMessenger, "markitdown_ui/update")
+            .setMethodCallHandler { call, result ->
+                try {
+                    when (call.method) {
+                        "version" -> result.success(installedVersion())
+                        "openDownload" -> {
+                            val url = call.arguments as String
+                            require(ANDROID_RELEASE_URL.matches(url))
+                            startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(url)).apply {
+                                addCategory(Intent.CATEGORY_BROWSABLE)
+                            })
+                            result.success(null)
+                        }
+                        else -> result.notImplemented()
+                    }
+                } catch (exception: Exception) {
+                    result.error("update_unavailable", null, null)
+                }
+            }
     }
+
+    @Suppress("DEPRECATION")
+    private fun installedVersion(): String? =
+        packageManager.getPackageInfo(packageName, 0).versionName
 
     @Suppress("DEPRECATION")
     private fun chooseFolder(result: MethodChannel.Result) {
@@ -88,5 +111,8 @@ class MainActivity : FlutterActivity() {
 
     companion object {
         private const val EXPORT_FOLDER_REQUEST = 5142
+        private val ANDROID_RELEASE_URL = Regex(
+            """https://github\.com/tiltozavr2545/mark_it_down_UI/releases/download/v(\d+\.\d+\.\d+)/markitdown_ui-\1-android-arm64\.apk"""
+        )
     }
 }

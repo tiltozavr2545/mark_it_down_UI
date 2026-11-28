@@ -16,7 +16,111 @@ class AppLocalizationsEn extends AppLocalizations {
       'Convert documents, images, audio and links to .md.';
 
   @override
-  String get localProcessing => 'Files stay on this device';
+  String get updatesTitle => 'Updates';
+
+  @override
+  String updateInstalledVersion(String version) {
+    return 'Installed version $version';
+  }
+
+  @override
+  String get updateChecking => 'Checking GitHub for updates…';
+
+  @override
+  String get updateCheckButton => 'Check for updates';
+
+  @override
+  String get updateCurrent => 'You have the latest version.';
+
+  @override
+  String updateAvailable(String version, int size) {
+    return 'Version $version is available. Download size: $size MB.';
+  }
+
+  @override
+  String get updateDownloadButton => 'Download update';
+
+  @override
+  String get updateReady =>
+      'The update is ready to install. Save any open results before continuing.';
+
+  @override
+  String get updateInstallButton => 'Install update';
+
+  @override
+  String get updateOpenDmg => 'Open disk image';
+
+  @override
+  String get updateMacInstructions =>
+      'Quit MarkItDown UI after opening the disk image. Then drag the new app into Applications and choose Replace.';
+
+  @override
+  String get updateAndroidDownload => 'Open APK download';
+
+  @override
+  String get updateAndroidInstructions =>
+      'Open the downloaded APK to install the update. If Android reports a signature mismatch, save your results before reinstalling. Uninstalling deletes app data.';
+
+  @override
+  String get updateLinkFailed =>
+      'Could not open the download link. Check that a browser is available and try again.';
+
+  @override
+  String get updateFollowInstaller =>
+      'Follow the prompts in the installer to finish updating.';
+
+  @override
+  String get updateUnsupported =>
+      'In-app updates are unavailable for this build.';
+
+  @override
+  String get updateCheckFailed =>
+      'Could not check for updates. Check your connection and try again.';
+
+  @override
+  String get updateDownloadFailed =>
+      'Could not download or verify the update. Check your connection and free disk space, then try again.';
+
+  @override
+  String get updateOpenFailed =>
+      'Could not open the installer. Check that the downloaded file is available and try again.';
+
+  @override
+  String get closeMaintenance => 'Close';
+
+  @override
+  String maintenanceProgress(int percent) {
+    return 'Downloading… $percent%';
+  }
+
+  @override
+  String get speechModelsTitle => 'Speech models';
+
+  @override
+  String speechModelWarning(int size) {
+    return 'Whisper Medium may improve transcription. The download takes $size MB. Transcription uses more RAM and CPU and may run more slowly.';
+  }
+
+  @override
+  String get speechModelDownloadButton => 'Download Whisper Medium';
+
+  @override
+  String get speechModelUse => 'Use Whisper Medium';
+
+  @override
+  String get speechModelNext => 'Takes effect on the next transcription.';
+
+  @override
+  String get speechModelBundled =>
+      'The next transcription will use the built-in model. Whisper Medium stays downloaded.';
+
+  @override
+  String get speechModelUnavailable =>
+      'This build has no optional speech model.';
+
+  @override
+  String get speechModelFailed =>
+      'Could not prepare Whisper Medium. Check your connection and free disk space, then try again.';
 
   @override
   String get dropTitle => 'Drop files here';

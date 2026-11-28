@@ -16,7 +16,112 @@ class AppLocalizationsRu extends AppLocalizations {
       'Преобразуйте документы, изображения, аудио и ссылки в .md.';
 
   @override
-  String get localProcessing => 'Файлы остаются на устройстве';
+  String get updatesTitle => 'Обновления';
+
+  @override
+  String updateInstalledVersion(String version) {
+    return 'Установлена версия $version';
+  }
+
+  @override
+  String get updateChecking => 'Проверяем обновления на GitHub…';
+
+  @override
+  String get updateCheckButton => 'Проверить обновления';
+
+  @override
+  String get updateCurrent => 'У вас последняя версия.';
+
+  @override
+  String updateAvailable(String version, int size) {
+    return 'Доступна версия $version. Размер загрузки — $size МБ.';
+  }
+
+  @override
+  String get updateDownloadButton => 'Скачать обновление';
+
+  @override
+  String get updateReady =>
+      'Обновление готово к установке. Сохраните открытые результаты перед продолжением.';
+
+  @override
+  String get updateInstallButton => 'Установить обновление';
+
+  @override
+  String get updateOpenDmg => 'Открыть образ диска';
+
+  @override
+  String get updateMacInstructions =>
+      'Откройте образ диска и выйдите из MarkItDown UI. Затем перетащите новую версию в папку «Программы» и выберите «Заменить».';
+
+  @override
+  String get updateAndroidDownload => 'Открыть ссылку на APK';
+
+  @override
+  String get updateAndroidInstructions =>
+      'Откройте скачанный APK, чтобы установить обновление. Если Android сообщит о несовпадении подписи, сохраните результаты перед переустановкой. При удалении приложения его данные стираются.';
+
+  @override
+  String get updateLinkFailed =>
+      'Не удалось открыть ссылку для скачивания. Проверьте, что на устройстве установлен браузер, и попробуйте ещё раз.';
+
+  @override
+  String get updateFollowInstaller =>
+      'Следуйте инструкциям установщика, чтобы завершить обновление.';
+
+  @override
+  String get updateUnsupported =>
+      'В этой сборке обновление из приложения недоступно.';
+
+  @override
+  String get updateCheckFailed =>
+      'Не удалось проверить обновления. Проверьте подключение и попробуйте ещё раз.';
+
+  @override
+  String get updateDownloadFailed =>
+      'Не удалось скачать или проверить обновление. Проверьте подключение и свободное место, затем попробуйте ещё раз.';
+
+  @override
+  String get updateOpenFailed =>
+      'Не удалось открыть установщик. Проверьте, что скачанный файл доступен, и попробуйте ещё раз.';
+
+  @override
+  String get closeMaintenance => 'Закрыть';
+
+  @override
+  String maintenanceProgress(int percent) {
+    return 'Загрузка… $percent%';
+  }
+
+  @override
+  String get speechModelsTitle => 'Модели распознавания речи';
+
+  @override
+  String speechModelWarning(int size) {
+    return 'Whisper Medium может повысить точность распознавания. Размер загрузки — $size МБ. Модель требует больше оперативной памяти, сильнее нагружает процессор и может работать медленнее.';
+  }
+
+  @override
+  String get speechModelDownloadButton => 'Скачать Whisper Medium';
+
+  @override
+  String get speechModelUse => 'Использовать Whisper Medium';
+
+  @override
+  String get speechModelNext =>
+      'Модель применится со следующего распознавания.';
+
+  @override
+  String get speechModelBundled =>
+      'Следующее распознавание использует встроенную модель. Whisper Medium останется на диске.';
+
+  @override
+  String get speechModelUnavailable =>
+      'В этой сборке дополнительная модель недоступна.';
+
+  @override
+  String get speechModelFailed =>
+      'Не удалось подготовить Whisper Medium. Проверьте подключение и свободное место, затем попробуйте ещё раз.';
 
   @override
   String get dropTitle => 'Перетащите файлы сюда';

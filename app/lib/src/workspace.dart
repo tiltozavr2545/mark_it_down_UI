@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../l10n/generated/app_localizations.dart';
+import 'product_dialogs.dart';
 
 enum OutputMode { separate, merged }
 
@@ -25,16 +26,7 @@ class WorkspaceHeader extends StatelessWidget {
             padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 12),
             child: Row(
               children: [
-                DecoratedBox(
-                  decoration: BoxDecoration(
-                    color: colors.primary,
-                    borderRadius: BorderRadius.circular(9),
-                  ),
-                  child: SizedBox.square(
-                    dimension: 36,
-                    child: Icon(Icons.tag, size: 24, color: colors.onPrimary),
-                  ),
-                ),
+                Image.asset('assets/brand/app-icon.png', width: 36, height: 36),
                 const SizedBox(width: 10),
                 Expanded(
                   child: Text(
@@ -43,22 +35,23 @@ class WorkspaceHeader extends StatelessWidget {
                   ),
                 ),
                 const SizedBox(width: 8),
-                Tooltip(
-                  message: l10n.localProcessing,
-                  child: Row(
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      Icon(Icons.lock_outline, size: 17, color: colors.primary),
-                      if (MediaQuery.sizeOf(context).width >= 600) ...[
-                        const SizedBox(width: 7),
-                        Text(
-                          l10n.localProcessing,
-                          style: theme.textTheme.bodySmall,
-                        ),
-                      ],
-                    ],
-                  ),
+                IconButton(
+                  icon: const Icon(Icons.graphic_eq),
+                  tooltip: l10n.speechModelsTitle,
+                  onPressed: () => showSpeechModels(context),
                 ),
+                if (MediaQuery.sizeOf(context).width >= 380)
+                  TextButton.icon(
+                    onPressed: () => showUpdates(context),
+                    icon: const Icon(Icons.system_update_alt),
+                    label: Text(l10n.updatesTitle),
+                  )
+                else
+                  IconButton(
+                    onPressed: () => showUpdates(context),
+                    icon: const Icon(Icons.system_update_alt),
+                    tooltip: l10n.updatesTitle,
+                  ),
               ],
             ),
           ),

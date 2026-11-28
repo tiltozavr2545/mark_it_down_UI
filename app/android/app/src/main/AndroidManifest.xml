@@ -1,15 +1,13 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
-    <!-- Network access is only for "link" mode (0.9, author's decision): to
-         download whatever a pasted or shared link points to. All networking
-         code lives in core/lib/src/web/, checked by CI; the user's files
-         never go out over the network. See docs/offline-and-privacy.md. -->
+    <!-- Network access follows explicit link, update and model actions.
+         All networking code lives in core/lib/src/web/. -->
     <uses-permission android:name="android.permission.INTERNET"/>
     <!-- usesCleartextTraffic: the link can be http:// too, as with
          markitdown; without this, Android 9+ would silently refuse the
          connection. -->
     <application
         android:usesCleartextTraffic="true"
-        android:label="markitdown_ui"
+        android:label="MarkItDown UI"
         android:name="${applicationName}"
         android:icon="@mipmap/ic_launcher">
         <activity
